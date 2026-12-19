@@ -6,6 +6,15 @@ for published releases.
 
 ## [Unreleased]
 
+## [0.7.1] - 2026-12-19
+
+### Security
+
+- Updated React Router to 7.18.8 and Vite to 6.4.6, and the build tools to versions of
+  cross-spawn and ws without the advisories published in December 2026. The app in use was
+  not exposed: the React Router advisories concern server rendering and its data streaming,
+  which the app does not use, and the others concern the development server and build tools.
+
 ## [0.7.0] - 2026-12-19
 
 ### Added
