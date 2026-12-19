@@ -6,7 +6,7 @@ for published releases.
 
 ## [Unreleased]
 
-## [0.7.0] - 2026-11-21
+## [0.7.0] - 2026-12-19
 
 ### Added
 
