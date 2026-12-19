@@ -721,7 +721,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
-## react-router@7.18.4
+## react-router@7.18.8
 
 License: MIT
 Source: https://github.com/remix-run/react-router
@@ -751,7 +751,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
-## react-router-dom@7.18.4
+## react-router-dom@7.18.8
 
 License: MIT
 Source: https://github.com/remix-run/react-router
@@ -809,7 +809,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
-## set-cookie-parser@2.7.2
+## set-cookie-parser@2.7.3
 
 License: MIT
 Source: nfriedly/set-cookie-parser
