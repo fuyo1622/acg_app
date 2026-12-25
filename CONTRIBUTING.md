@@ -19,8 +19,8 @@ npm install
 npm run dev
 ```
 
-Create a focused branch, keep user-facing copy available in both English and Traditional
-Chinese, and add tests for behavioral changes.
+Create a focused branch, keep user-facing copy available in English, Traditional
+Chinese, and Japanese, and add tests for behavioral changes.
 
 ## Required checks
 

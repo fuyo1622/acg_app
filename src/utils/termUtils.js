@@ -46,9 +46,14 @@ export function getTermLabel(field, value, t) {
 }
 
 // Name order in the user's language: A to Z in English; in Chinese, stroke order, with
-// Chinese names ahead of Latin ones and Japanese kana in kana order.
+// Chinese names ahead of Latin ones and Japanese kana in kana order; in Japanese, Latin names,
+// then kana order, then kanji. Kana that differ only by voicing marks (は and ば) are told
+// apart, which a comparison of base letters would not do.
 export function sortTermsByName(values, getLabel, lang) {
-  const collator = new Intl.Collator(lang === 'zh-TW' ? 'zh-Hant-TW' : 'en', { numeric: true, sensitivity: 'base' });
+  const collator = new Intl.Collator(lang === 'zh-TW' ? 'zh-Hant-TW' : lang, {
+    numeric: true,
+    sensitivity: lang === 'ja' ? 'variant' : 'base',
+  });
   return [...values].sort((left, right) => collator.compare(getLabel(left), getLabel(right)));
 }
 

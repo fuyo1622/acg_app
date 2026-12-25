@@ -239,6 +239,11 @@ describe('Home smoke flows', () => {
       target: { value: 'zh-TW' },
     });
     expect(document.documentElement).toHaveAttribute('lang', 'zh-TW');
+
+    fireEvent.change(screen.getByRole('combobox', { name: '語言' }), { target: { value: 'ja' } });
+    expect(document.documentElement).toHaveAttribute('lang', 'ja');
+    expect(screen.getByRole('heading', { name: 'コレクション' })).toBeInTheDocument();
+    expect(localStorage.getItem('appLang')).toBe('ja');
   });
 
   it('rejects malformed backup import without replacing database items', async () => {
@@ -518,7 +523,9 @@ describe('Home smoke flows', () => {
     await waitFor(() => {
       expect(HTMLAnchorElement.prototype.click).toHaveBeenCalled();
     });
-    expect(screen.queryByText(/Working on the backup|Checking photos/)).not.toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.queryByText(/Working on the backup|Checking photos/)).not.toBeInTheDocument();
+    });
   });
 
   describe('on an iPhone', () => {
