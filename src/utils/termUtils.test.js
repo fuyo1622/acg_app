@@ -68,6 +68,12 @@ describe('getTermLabel and sortTermsByName', () => {
     // 一 has one stroke, 人 two, 大 three, 龍 sixteen.
     expect(sortTermsByName(['龍', '大', '一', '人'], value => value, 'zh-TW')).toEqual(['一', '人', '大', '龍']);
   });
+
+  it('sorts Japanese names in kana order, after Latin names and before kanji', () => {
+    const names = ['進撃の巨人', 'ばら', 'ガンダム', 'はら', 'エヴァンゲリオン', 'Fate', 'アイカツ'];
+    expect(sortTermsByName(names, value => value, 'ja'))
+      .toEqual(['Fate', 'アイカツ', 'エヴァンゲリオン', 'ガンダム', 'はら', 'ばら', '進撃の巨人']);
+  });
 });
 
 describe('renaming and deleting values', () => {

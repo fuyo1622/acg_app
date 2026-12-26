@@ -167,6 +167,8 @@ describe('deadlines', () => {
     expect(formatDateKey('2026-10-15', 'en', today)).toBe('Oct 15');
     expect(formatDateKey('2027-03-01', 'en', today)).toBe('Mar 1, 2027');
     expect(formatDateKey('', 'en', today)).toBe('');
+    expect(formatDateKey('2026-10-15', 'ja', today)).toBe('10月15日');
+    expect(formatDateKey('2027-03-01', 'ja', today)).toBe('2027年3月1日');
   });
 });
 
@@ -175,6 +177,7 @@ describe('formatPrice', () => {
     expect(formatPrice(12800, 'JPY', 'en')).toBe('¥12,800');
     expect(formatPrice(1200, 'TWD', 'en')).toBe('NT$1,200');
     expect(formatPrice(null, 'JPY', 'en')).toBe('');
+    expect(formatPrice(12800, 'JPY', 'ja')).toBe('￥12,800');
   });
 
   it('falls back to plain text for a currency code Intl rejects', () => {

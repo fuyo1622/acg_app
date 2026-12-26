@@ -6,6 +6,14 @@ for published releases.
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-25
+
+### Added
+
+- Japanese (日本語), next to Traditional Chinese and English in the language menu: every
+  screen, the user guide, and the privacy page, with Japanese dates, prices, and fonts. Sort
+  by name puts Japanese names in kana order, after Latin names and before kanji.
+
 ## [0.7.1] - 2026-12-19
 
 ### Security

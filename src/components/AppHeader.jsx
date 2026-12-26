@@ -270,8 +270,6 @@ export default function AppHeader({ title, storageRefreshKey, children }) {
     };
   }, [storageRefreshKey]);
 
-  const storageLocale = lang === 'zh-TW' ? 'zh-TW' : 'en';
-
   const showError = (messageKey) => {
     setNotice({ title: t('errorTitle'), message: t(messageKey) });
   };
@@ -520,7 +518,7 @@ export default function AppHeader({ title, storageRefreshKey, children }) {
       const estimate = estimateBackupBytes(job, part);
       const values = {
         reason: `${error?.name ?? 'Error'}: ${error?.message ?? ''}`,
-        size: formatBytes(estimate?.remaining ?? part.file.size, storageLocale),
+        size: formatBytes(estimate?.remaining ?? part.file.size, lang),
         count: job.saved,
         next: job.saved + 1,
       };
@@ -708,7 +706,7 @@ export default function AppHeader({ title, storageRefreshKey, children }) {
     ? 'importWarningKeepsWishlist'
     : 'importWarning';
 
-  const formatCount = count => count.toLocaleString(storageLocale);
+  const formatCount = count => count.toLocaleString(lang);
   const statusText = (() => {
     if (!isProcessing) return '';
     if (progress?.restoring) {
@@ -736,12 +734,12 @@ export default function AppHeader({ title, storageRefreshKey, children }) {
     const values = {
       number: readyPart.number,
       name: readyPart.file.name,
-      size: formatBytes(readyPart.file.size, storageLocale),
-      estimate: readyPart.estimate ? formatBytes(readyPart.estimate.bytes, storageLocale) : '',
+      size: formatBytes(readyPart.file.size, lang),
+      estimate: readyPart.estimate ? formatBytes(readyPart.estimate.bytes, lang) : '',
       repaired: formatCount(readyPart.repair?.repaired ?? 0),
       unreadable: formatCount(readyPart.repair?.failed ?? 0),
     };
-    // Chinese sentences follow each other without a space.
+    // Chinese and Japanese sentences follow each other without a space.
     const sentences = (...keys) => keys.map(key => t(key, values)).join(lang === 'en' ? ' ' : '');
     const smaller = readyPart.madeSmaller ? ['backupMadeSmaller'] : [];
     const repair = [
@@ -783,6 +781,7 @@ export default function AppHeader({ title, storageRefreshKey, children }) {
             >
               <option value="zh-TW">繁體中文</option>
               <option value="en">English</option>
+              <option value="ja">日本語</option>
             </select>
           </div>
 
@@ -855,8 +854,8 @@ export default function AppHeader({ title, storageRefreshKey, children }) {
               <strong>{t('storageLabel')}</strong>
               <p>
                 {t('storageUsage', {
-                  used: formatBytes(storageStatus.usage, storageLocale),
-                  quota: formatBytes(storageStatus.quota, storageLocale),
+                  used: formatBytes(storageStatus.usage, lang),
+                  quota: formatBytes(storageStatus.quota, lang),
                 })}
                 {' · '}
                 {t(storageStatus.persistent ? 'storagePersistent' : 'storageBestEffort')}

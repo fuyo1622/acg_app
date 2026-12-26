@@ -31,7 +31,7 @@ Live app: [https://acg-app-steel.vercel.app/](https://acg-app-steel.vercel.app/)
   once. A backup that stops part way, for example on a full phone, can be continued from
   its next file later. Backups from earlier versions (JSON) still import.
 - Install from Android Chrome or iOS Safari and reopen the cached app shell offline.
-- Switch between Traditional Chinese and English.
+- Switch between Traditional Chinese, English, and Japanese.
 
 ## Install
 
